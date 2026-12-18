@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oracle NL Chat (prototype)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Oracle NL Chat <span class="badge">prototype</span></h1>
+    <span id="status"></span>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <h2>Available data</h2>
+      <div id="schema">Loading…</div>
+    </aside>
+
+    <main>
+      <div id="messages" aria-live="polite"></div>
+
+      <form id="composer">
+        <div class="modes">
+          <label><input type="radio" name="mode" value="chat" checked> Ask a question</label>
+          <label><input type="radio" name="mode" value="sql"> Run SQL directly</label>
+        </div>
+        <div class="input-row">
+          <textarea id="input" rows="3" placeholder="Ask about the data, e.g. How many orders were shipped in 2025?"></textarea>
+          <button id="send" type="submit">Send</button>
+        </div>
+        <p class="hint">Enter to send, Shift+Enter for a new line.</p>
+      </form>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
